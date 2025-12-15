@@ -1,0 +1,29 @@
+version: '3.8'
+# Utilisation de redis, meme bdd que vu en cours, rapide pour les compteurs
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis_db
+    depends_on:
+      - redis_db
+    networks:
+      - counter_net
+
+  # BDD Redis
+  redis_db:
+    image: redis:alpine
+    # persistance 
+    volumes:
+      - redis_data:/data
+    networks:
+      - counter_net
+
+
+volumes:
+  redis_data:
+
+networks:
+  counter_net:

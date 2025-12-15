@@ -1,0 +1,5 @@
+__pycache__
+.git
+.env
+docker-compose.yml
+Dockerfile
